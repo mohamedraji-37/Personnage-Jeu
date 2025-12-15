@@ -1,17 +1,28 @@
 package com.mohamed.personnage;
 
 public class Personnage {
-    // Tableau des orientations
-    private String[] orientations = {"NORD",
-            "EST",
-            "SUD",
-            "OUEST"};
 
+    private String[] orientations = {"NORD", "EST", "SUD", "OUEST"};
+    private int orientationActuelle;
 
-        public String tourner(int fois) {
-            // Refactoring : une seule règle pour tous les 4 cas
-            int index = fois % orientations.length;
-            return orientations[index];
+    // Constructeur par défaut : NORD
+    public Personnage() {
+        this.orientationActuelle = 0;
+    }
+
+    // Constructeur pour orientation initiale personnalisée
+    public Personnage(String orientationInitiale) {
+        // Trouver l’index correspondant dans le tableau
+        for (int i = 0; i < orientations.length; i++) {
+            if (orientations[i].equals(orientationInitiale)) {
+                this.orientationActuelle = i;
+                break;
+            }
         }
+    }
 
+    public String tourner(int fois) {
+        orientationActuelle = (orientationActuelle + fois) % orientations.length;
+        return orientations[orientationActuelle];
+    }
 }
