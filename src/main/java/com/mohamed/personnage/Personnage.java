@@ -10,7 +10,9 @@ public class Personnage {
     public String tourner(int fois) {
        if(fois==1)
            return orientations[1];
-        return orientations[0]; // NORD (par défaut)
+        if (fois == 2)
+            return orientations[2]; // SUD
+              return orientations[0]; // NORD (par défaut)
     }
 
 }
