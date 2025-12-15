@@ -12,7 +12,9 @@ public class Personnage {
            return orientations[1];
         if (fois == 2)
             return orientations[2]; // SUD
-              return orientations[0]; // NORD (par défaut)
+        if (fois == 3)
+            return orientations[3]; // OUEST
+           return orientations[0]; // NORD (par défaut)
     }
 
 }
