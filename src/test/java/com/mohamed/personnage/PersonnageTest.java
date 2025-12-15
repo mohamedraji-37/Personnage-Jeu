@@ -37,6 +37,17 @@ class PersonnageTest {
         // THEN : orientation = OUEST
         assertEquals("OUEST", orientation);
     }
+    @Test
+    public void Should_return_NORD_when_turning_4_times_from_NORTH() {
+        // GIVEN : personnage orienté initialement vers le NORD
+        Personnage personnage = new Personnage();
+
+        // WHEN : quatre quarts de tour
+        String orientation = personnage.tourner(4);
+
+        // THEN : orientation = NORD
+        assertEquals("NORD", orientation);
+    }
 
 
 

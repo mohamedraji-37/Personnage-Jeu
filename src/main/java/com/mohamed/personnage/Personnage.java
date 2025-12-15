@@ -8,13 +8,19 @@ public class Personnage {
             "OUEST"};
 
     public String tourner(int fois) {
-       if(fois==1)
-           return orientations[1];
-        if (fois == 2)
+        if (fois == 1) {
+            return orientations[1]; // EST
+        }
+        if (fois == 2) {
             return orientations[2]; // SUD
-        if (fois == 3)
+        }
+        if (fois == 3) {
             return orientations[3]; // OUEST
-           return orientations[0]; // NORD (par défaut)
+        }
+        if (fois == 4) {
+            return orientations[0]; // NORD
+        }
+        return orientations[0]; // NORD par défaut
     }
 
 }
