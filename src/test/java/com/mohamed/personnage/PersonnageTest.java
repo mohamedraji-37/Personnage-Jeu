@@ -1,5 +1,7 @@
 package com.mohamed.personnage;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -58,6 +60,23 @@ class PersonnageTest {
 
         // THEN : orientation = SUD
         assertEquals("SUD", orientation);
+    }
+    @ParameterizedTest
+    @CsvSource({
+            "NORD, EST",
+            "EST, SUD",
+            "SUD, OUEST",
+            "OUEST, NORD"
+    })
+    public void testTourner1FromAnyOrientation(String start, String expected) {
+        // GIVEN : personnage initialisé à une orientation de départ
+        Personnage personnage = new Personnage(start);
+
+        // WHEN : on tourne d’un quart de tour
+        String result = personnage.tourner(1);
+
+        // THEN : on vérifie la nouvelle orientation
+        assertEquals(expected, result);
     }
 
 
